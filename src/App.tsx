@@ -13,18 +13,6 @@ import Knowledge from './pages/Knowledge'
 import About from './pages/About'
 import Connect from './pages/Connect'
 
-function ScrollProgress() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const on = () => {
-      const h = document.body.scrollHeight - innerHeight
-      if (ref.current) ref.current.style.width = `${(scrollY / h) * 100}%`
-    }
-    addEventListener('scroll', on, { passive: true })
-    return () => removeEventListener('scroll', on)
-  }, [])
-  return <div ref={ref} className="fixed top-0 left-0 z-99 h-1 w-0 bg-lime" />
-}
 
 /**
  * Custom cursor (dot + trailing ring) and the pointer tracking that drives `.card-fx`

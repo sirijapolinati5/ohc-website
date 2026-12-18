@@ -1,4 +1,3 @@
-import type React from 'react'
 import { useMemo } from 'react'
 import { useCountUp, useInView } from '../hooks'
 import { Button, Eyebrow, img } from './ui'

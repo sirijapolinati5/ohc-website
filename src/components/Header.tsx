@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Icon, LogoMark } from './Icon'
-import { Button, Marquee } from './ui'
+import { Button } from './ui'
 
 export const links: [string, string][] = [
   ['Home', '/'], ['For Farmers', '/farmers'], ['For Partners', '/partners'], ['Our Solutions', '/services'],

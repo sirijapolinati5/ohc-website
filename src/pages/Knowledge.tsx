@@ -41,30 +41,9 @@ function TopicCard({ t, i }: { t: Topic; i: number }) {
 }
 
 /** Hero: a 3D carousel of topic cards turning slowly around the centre */
-function TopicCarousel() {
-  const items = topics.slice(0, 8)
-  return (
-    <div className="kh-stage absolute top-1/2 right-[5vw] hidden -translate-y-1/2 xl:block" aria-hidden="true">
-      <div className="kh-glow" />
-      <div className="kh-ring">
-        {items.map((t, k) => (
-          <div key={t.t} className="kh-card" style={{ '--a': `${(k / items.length) * 360}deg` } as React.CSSProperties}>
-            <img src={img(t.id, 400)} alt="" />
-            <div className="kh-card-body">
-              <span className="kh-card-icon"><Icon name={t.e} /></span>
-              <small>{t.tag}</small>
-              <b>{t.t}</b>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="kh-floor" />
-    </div>
-  )
-}
 
 export default function Knowledge() {
-  const [q, setQ] = useState('')
+  const [q] = useState('')
   const [f, setF] = useState('All')
   const shown = useMemo(() => topics.filter(t =>
     (f === 'All' || t.tag === f) &&

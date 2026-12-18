@@ -12,11 +12,11 @@ const variants: Record<BtnVariant, string> = {
   ghost: 'border-[1.5px] border-cream text-cream',
 }
 
-export function Button({ children, variant = 'dark', arrow = true, href = '#' }:
-  { children: ReactNode; variant?: BtnVariant; arrow?: boolean; href?: string }) {
+export function Button({ children, variant = 'dark', arrow = true, href = '#', className = '' }:
+  { children: ReactNode; variant?: BtnVariant; arrow?: boolean; href?: string; className?: string }) {
   return (
     <Link to={href}
-      className={`btn-shine group relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6.5 py-3.5 font-ui text-sm font-bold transition duration-300 ease-soft hover:-translate-y-0.75 hover:shadow-[0_14px_30px_oklch(0.235_0.047_159/.38)] ${variants[variant]}`}>
+      className={`btn-shine group relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6.5 py-3.5 font-ui text-sm font-bold transition duration-300 ease-soft hover:-translate-y-0.75 hover:shadow-[0_14px_30px_oklch(0.235_0.047_159/.38)] ${variants[variant]} ${className}`}>
       {children}
       {arrow && <span className="transition-transform duration-300 ease-soft group-hover:translate-x-1.25"><Icon name="arrow-right" /></span>}
     </Link>

@@ -94,7 +94,7 @@ function StepsGrid() {
 function GuidedJourney() {
   const { t } = useTranslation()
   const [i, setI] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [paused] = useState(false)
   const n = journey.length
   useEffect(() => {
     if (paused) return
