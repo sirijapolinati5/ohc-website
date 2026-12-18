@@ -1341,3 +1341,8 @@ header.hero-h, header.hero-pad { padding-top: max(120px, 14vh) !important }
 .ew-node-in { animation: none !important; rotate: calc(var(--a) + 90deg) }
 .ew-node-ic { flex: none }
 .ew-comet { stroke: var(--color-lime) }
+
+/* Home services deck: grab to swipe cards up / down */
+.svc-deck { cursor: grab; touch-action: pan-x; user-select: none }
+.svc-deck.is-drag { cursor: grabbing }
+.svc-deck a { cursor: pointer }

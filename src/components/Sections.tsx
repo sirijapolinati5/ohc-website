@@ -134,22 +134,40 @@ export function Services() {
       let n = a + dir.current
       if (n >= services.length || n < 0) { dir.current *= -1; n = a + dir.current }
       return n
-    }), 3200)
+    }), 2200)
     return () => clearInterval(id)
   }, [paused])
+  // drag / swipe: pull up for the next card, down for the previous one
+  const [drag, setDrag] = useState({ on: false, dy: 0 })
+  const startY = useRef(0)
+  const endDrag = () => {
+    if (!drag.on) return
+    if (drag.dy < -60) setActive(a => Math.min(services.length - 1, a + 1))
+    else if (drag.dy > 60) setActive(a => Math.max(0, a - 1))
+    setDrag({ on: false, dy: 0 })
+  }
   return (
     <section className="px-5 md:px-[5vw] py-12 md:py-12 lg:py-16">
       <SectionHead eyebrow="SOLUTIONS THAT WORK TOGETHER" title="A smarter way" accent="to grow." lead="Science, technology and hands-on services for modern agriculture." />
-      <div className="relative h-[760px] sm:h-[680px] lg:h-[460px]"
-        onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className={`svc-deck relative h-[760px] sm:h-[680px] lg:h-[460px] ${drag.on ? 'is-drag' : ''}`}
+        onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); endDrag() }}
+        onPointerDown={e => {
+          if ((e.target as HTMLElement).closest('a')) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          startY.current = e.clientY
+          setDrag({ on: true, dy: 0 })
+        }}
+        onPointerMove={e => { if (drag.on) setDrag({ on: true, dy: e.clientY - startY.current }) }}
+        onPointerUp={endDrag} onPointerCancel={endDrag}>
         {services.map((s, i) => {
           // stacked deck: cards above the active one wait below; older ones sit behind, a bit smaller and higher
           const depth = active - i
+          const pull = drag.on && depth === 0 ? drag.dy * .6 : drag.on && depth === -1 && drag.dy < 0 ? drag.dy : 0
           const style: React.CSSProperties = depth < 0
-            ? { transform: 'translateY(110%)', opacity: 0, zIndex: 20 }
-            : { transform: `translateY(${-depth * 18}px) scale(${Math.max(.86, 1 - depth * .06)})`, opacity: Math.max(0, 1 - depth * .3), zIndex: 10 - depth }
+            ? { transform: depth === -1 && pull ? `translateY(calc(110% + ${pull}px))` : 'translateY(110%)', opacity: depth === -1 && pull ? 1 : 0, zIndex: 20 }
+            : { transform: `translateY(${-depth * 18 + pull}px) scale(${Math.max(.86, 1 - depth * .06)})`, opacity: Math.max(0, 1 - depth * .3), zIndex: 10 - depth }
           return (
-          <article key={s.t} style={{ ...style, transition: 'transform 1.1s cubic-bezier(.22,1,.36,1), opacity 1.1s cubic-bezier(.22,1,.36,1)', willChange: 'transform, opacity' }}
+          <article key={s.t} style={{ ...style, transition: drag.on ? 'none' : 'transform .7s cubic-bezier(.22,1,.36,1), opacity .7s cubic-bezier(.22,1,.36,1)', willChange: 'transform, opacity' }}
             className={`group absolute inset-0 grid origin-top overflow-hidden rounded-md shadow-[0_-20px_40px_oklch(0.235_0.047_159/.14)] lg:grid-cols-[1fr_1.1fr] ${s.bg}`}>
             <div className="flex flex-col justify-center p-7 md:p-12">
               <span className="font-serif text-6xl md:text-[90px] leading-none opacity-18">0{i + 1}</span>
@@ -158,7 +176,7 @@ export function Services() {
               <div className="mt-6.5"><Button href="/connect?type=farmer" variant={i === 2 ? 'lime' : 'dark'}>Enquire About This Service</Button></div>
             </div>
             <div className="overflow-hidden">
-              <img src={img(s.id, 1000)} alt="" className="size-full object-cover transition-transform duration-1200 ease-soft group-hover:scale-107" />
+              <img src={img(s.id, 1000)} alt="" draggable={false} className="size-full object-cover transition-transform duration-1200 ease-soft group-hover:scale-107" />
             </div>
           </article>
           )
