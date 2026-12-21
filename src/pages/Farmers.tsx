@@ -76,7 +76,7 @@ function StepsGrid() {
       <SectionHead eyebrow={t('FROM SOIL TO HARVEST')} title={t('A complete support system')} accent={t('for your farm.')} />
       <div ref={ref} className="jr-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {journey.map((s, i) => (
-          <div key={s.t} className={`jr-card group ${i % 2 ? 'jr-alt' : ''} ${inView ? 'is-in' : ''}`}
+          <div key={s.t} className={`jr-card group ${i % 2 || i >= 4 ? 'jr-alt' : ''} ${i % 2 ? 'jr-stagger' : ''} ${inView ? 'is-in' : ''}`}
             style={{ '--i': i } as React.CSSProperties}>
             <span className="jr-num" aria-hidden="true">0{i + 1}</span>
             <div className="flex items-center justify-between">
@@ -180,7 +180,7 @@ function Brands() {
         <h4 className="mb-5 font-ui text-sm font-extrabold tracking-[.2em] text-moss">{t('EXPLORE BY PRODUCT CATEGORY')} · <span className="text-forest-700">{t(crop).toUpperCase()}</span></h4>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map(([e, c], i) => (
-            <a key={c} href="#" className={`cat-tile group ${i === 0 ? 'cat-hero' : ''}`}
+            <a key={c} href="#" className="cat-tile group"
               style={{ '--i': i } as React.CSSProperties}>
               <span className="cat-mark" aria-hidden="true"><Icon name={e} /></span>
               <span className="cat-top">

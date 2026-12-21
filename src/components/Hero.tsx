@@ -4,6 +4,7 @@ import { Button, Eyebrow, img } from './ui'
 import { Icon } from './Icon'
 import { GrassLayer, LightSweep, Pollen } from './Living'
 import { HeroArt } from './Shared'
+import HeroInitiative from './HeroInitiative'
 
 function Stat({ to, suffix = '', label, start }: { to: number; suffix?: string; label: string; start: boolean }) {
   const v = useCountUp(to, start)
@@ -63,9 +64,8 @@ export default function Hero() {
             chips={[['flask', 'Soil science'], ['sprout', 'Sustainable inputs'], ['drone', 'Farm technology'], ['basket', 'Market access']]} />
         </div>
 
-        <div className="absolute bottom-1 left-1/2 z-3 hidden -translate-x-1/2 md:flex flex-col items-center gap-2.5 font-ui text-[11px] font-bold tracking-[.3em] text-sage">
-          DISCOVER THE OHC DIFFERENCE
-          <i className="relative h-11.5 w-0.5 overflow-hidden bg-sage/30"><span className="absolute left-0 h-1/2 w-full animate-drip bg-lime" /></i>
+        <div className="relative z-3 mb-16 justify-self-start lg:absolute lg:right-[5vw] lg:bottom-24 lg:mb-0">
+          <HeroInitiative />
         </div>
         <LightSweep className="z-1" />
         <Pollen className="z-1" />

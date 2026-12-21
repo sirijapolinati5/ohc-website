@@ -519,11 +519,7 @@ main section::after { will-change: transform }
 }
 .cat-tile:hover .cat-go { color: var(--color-lime); gap: 12px }
 /* first tile is the large featured one */
-.cat-hero { background: linear-gradient(160deg, var(--color-forest-700), var(--color-forest-900)); color: var(--color-cream) }
 
-.cat-hero .cat-go { color: var(--color-lime) }
-.cat-hero .cat-mark { color: oklch(0.89 0.139 119 / .1) }
-.cat-hero::before { background: radial-gradient(120% 90% at 20% 110%, oklch(0.89 0.139 119 / .25), transparent) }
 @media (prefers-reduced-motion: reduce) { .cat-tile { animation: none } }
 
 /* icons never animate on their own */
@@ -541,7 +537,7 @@ svg.icon, .card-fx svg { animation: none }
 }
 .jr-card.is-in { opacity: 1; transform: none }
 .jr-alt { background: linear-gradient(160deg, var(--color-forest-700), var(--color-forest-900)); color: var(--color-cream); border-color: transparent; border-radius: 4px 22px 22px 22px }
-@media (min-width: 1024px) { .jr-alt.is-in { transform: translateY(26px) } }   /* staggered, like stepping stones */
+@media (min-width: 1024px) { .jr-stagger.is-in { transform: translateY(26px) } }   /* staggered, like stepping stones */
 .jr-card::before {        /* lime wash fills from the corner on hover */
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-lime);
   clip-path: circle(0% at 0% 100%); transition: clip-path .7s var(--ease-soft);
@@ -1192,7 +1188,7 @@ svg.icon, .card-fx svg { animation: none }
     radial-gradient(90% 70% at 100% 0%, color-mix(in oklch, var(--g) 50%, transparent), transparent 70%),
     radial-gradient(50% 40% at 0% 100%, color-mix(in oklch, var(--g) 20%, transparent), transparent 70%),
     linear-gradient(165deg, var(--color-forest-700), var(--color-forest-900)) }
-.bn-card .bn-icon, .bn-card:hover .bn-icon { background: var(--g); color: var(--color-forest-900); box-shadow: 0 10px 26px -8px var(--g) }
+.bn-card .bn-icon, .bn-card:hover .bn-icon { background: var(--color-lime); color: var(--color-forest-900); box-shadow: 0 10px 26px -8px var(--color-lime) }
 .bn-card .bn-text, .bn-card:hover .bn-text { color: var(--color-sage) }
 .bn-card .bn-num { color: var(--g); border-color: color-mix(in oklch, var(--g) 45%, transparent) }
 .bn-card h3, .bn-card h4 { color: var(--color-cream) }

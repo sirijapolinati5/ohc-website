@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://plant2planetohc.com/sitemap.xml

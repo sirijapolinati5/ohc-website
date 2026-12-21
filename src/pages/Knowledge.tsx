@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type React from 'react'
 import { useMemo, useState } from 'react'
 import { Button, Eyebrow, Reveal, img } from '../components/ui'
@@ -34,7 +35,7 @@ function TopicCard({ t, i }: { t: Topic; i: number }) {
         <h3 className="kc-title">{t.t}</h3>
         <strong className="kc-sub">{t.h}</strong>
         <p className="kc-text">{t.p}</p>
-        <a href="/connect?type=farmer" className="kc-cta">Ask the OHC Team <span><Icon name="arrow-right" /></span></a>
+        <Link to="/connect?type=farmer" className="kc-cta">Ask the OHC Team <span><Icon name="arrow-right" /></span></Link>
       </div>
     </article>
   )

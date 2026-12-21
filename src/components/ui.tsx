@@ -3,7 +3,15 @@ import { Link } from 'react-router-dom'
 import { useInView } from '../hooks'
 import { Icon } from './Icon'
 
-export const img = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80`
+const localImages = import.meta.glob<string>('../assets/images/*.jpg', { eager: true, import: 'default' })
+
+/** Resolves a photo id to its bundled local image (src/assets/images/<id>.jpg). `w` is kept for API compatibility. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const img = (id: string, _w?: number) => {
+  const src = localImages[`../assets/images/${id}.jpg`]
+  if (!src && import.meta.env.DEV) console.warn(`Missing local image: ${id}`)
+  return src ?? ''
+}
 
 type BtnVariant = 'dark' | 'lime' | 'ghost'
 const variants: Record<BtnVariant, string> = {

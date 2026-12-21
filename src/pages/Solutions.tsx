@@ -160,10 +160,9 @@ function Overview() {
               </div>
               <div className="fx-face fx-back">
                 <span className="fx-icon"><Icon name={s.e} /></span>
-                <h3 className="mt-4 font-serif text-2xl leading-tight">{s.t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-sage">{s.p}</p>
-                <ul className="mt-4 grid gap-2 text-sm">
-                  {s.points.map(pt => <li key={pt} className="flex items-center gap-2"><span className="size-1.5 flex-none rounded-full bg-lime" />{pt}</li>)}
+                <h3 className="mt-4 font-serif text-xl leading-tight">{s.t}</h3>
+                <ul className="mt-4 grid gap-2.5 text-sm leading-snug text-sage">
+                  {s.points.slice(0, 3).map(pt => <li key={pt} className="flex items-start gap-2"><span className="mt-1.5 size-1.5 flex-none rounded-full bg-lime" />{pt}</li>)}
                 </ul>
                 <a href="/connect?type=farmer" className="fx-cta">Enquire <Icon name="arrow-up-right" /></a>
               </div>

@@ -100,8 +100,23 @@ function BackToTop() {
   )
 }
 
+const SITE = 'OHC – Plant to Planet'
+const TITLES: Record<string, string> = {
+  '/': `${SITE} | Seeds, Fertilizers, Biologicals & Farm Solutions | An initiative by Biofac Inputs Pvt. Ltd.`,
+  '/farmers': `Farmer Solutions – Seeds, Fertilizers & Crop Care | ${SITE}`,
+  '/partners': `Partner With OHC – Brands, Dealers & Collaborators | ${SITE}`,
+  '/services': `Services – Soil Testing, Smart Farming & Irrigation | ${SITE}`,
+  '/beyond-organic': `Beyond Organic – Biologicals & Sustainable Agriculture | ${SITE}`,
+  '/knowledge': `Knowledge Hub – Crop Guides & Farming Insights | ${SITE}`,
+  '/about': `About OHC – One Health Centre by Biofac Inputs | ${SITE}`,
+  '/connect': `Connect – Visit or Contact OHC | ${SITE}`,
+}
+
 function Page() {
   const location = useLocation()
+  useEffect(() => {
+    document.title = TITLES[location.pathname.replace(/\/+$/, '') || '/'] ?? SITE
+  }, [location.pathname])
   return (
     <main key={location.pathname} className="page-enter" data-page={location.pathname.slice(1) || "home"}>
       <Routes location={location}>
