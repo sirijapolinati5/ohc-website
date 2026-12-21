@@ -1,9 +1,12 @@
 import './HeroInitiative.css'
 
+/** Biofactor One Health page, reached through the /go/one-health/ endpoint (public/.htaccess + vite.config.ts). */
+const ONE_HEALTH_URL = '/go/one-health/'
+
 /** "An initiative by Biofac Inputs" pill shown at the top of the Home hero. */
 export default function HeroInitiative() {
   return (
-    <a className="hero-initiative" href="https://biofactorglobal.com/one-health/" target="_blank" rel="noopener noreferrer"
+    <a className="hero-initiative" href={ONE_HEALTH_URL} target="_blank" rel="noopener noreferrer"
       aria-label="An initiative by Biofac Inputs Pvt. Ltd. (opens in a new tab)">
       <span className="hi-leaf" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

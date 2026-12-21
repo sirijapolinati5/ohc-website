@@ -5,6 +5,9 @@ Options -MultiViews
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Cross-site endpoint: /go/one-health/ -> Biofactor One Health page (302 so the target can change)
+  RewriteRule ^go/one-health/?$ https://biofactorglobal.com/one-health/?utm_source=plant2planetohc&utm_medium=referral&utm_campaign=initiative-badge [R=302,L,NE]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

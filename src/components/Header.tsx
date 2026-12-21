@@ -15,7 +15,7 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
-    const on = () => setScrolled(scrollY > 40)
+    const on = () => setScrolled(scrollY > 4)
     on()
     addEventListener('scroll', on, { passive: true })
     return () => removeEventListener('scroll', on)
