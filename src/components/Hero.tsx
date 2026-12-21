@@ -59,12 +59,17 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative z-2 hidden h-[540px] lg:block">
-          <HeroArt className="home-art" core="wheat" label="One Health Centre"
-            chips={[['flask', 'Soil science'], ['sprout', 'Sustainable inputs'], ['drone', 'Farm technology'], ['basket', 'Market access']]} />
+        {/* Desktop: art and badge stacked in normal flow, so the badge can never overlap
+            the art's chips whatever the browser, zoom level or window height. */}
+        <div className="relative z-2 hidden flex-col items-end gap-6 lg:flex">
+          <div className="relative h-[540px] w-full shrink-0">
+            <HeroArt className="home-art" core="wheat" label="One Health Centre"
+              chips={[['flask', 'Soil science'], ['sprout', 'Sustainable inputs'], ['drone', 'Farm technology'], ['basket', 'Market access']]} />
+          </div>
+          <HeroInitiative />
         </div>
 
-        <div className="relative z-3 mb-16 justify-self-start lg:absolute lg:right-[5vw] lg:bottom-24 lg:mb-0">
+        <div className="relative z-3 mb-16 justify-self-start lg:hidden">
           <HeroInitiative />
         </div>
         <LightSweep className="z-1" />
